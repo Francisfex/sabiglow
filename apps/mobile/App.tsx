@@ -1,37 +1,24 @@
+import { useCallback, useRef, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { View, StyleSheet } from 'react-native';
+import BrandIntro from './src/components/BrandIntro';
+import MainTabs from './src/navigation/MainTabs';
+import { colors } from './src/theme/tokens';
 
 export default function App() {
+  const [showIntro, setShowIntro] = useState(true);
+  const introDone = useRef(false);
+  const handleDone = useCallback(() => {
+    if (!introDone.current) {
+      introDone.current = true;
+      setShowIntro(false);
+    }
+  }, []);
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>SabiGlow</Text>
-      <Text style={styles.subtitle}>Module 1 — Foundation Only</Text>
-      <Text style={styles.note}>Camera • Photo Studio • AI • Templates — Coming in later modules</Text>
-      <StatusBar style="auto" />
+    <View style={styles.wrap}>
+      {showIntro ? <BrandIntro onDone={handleDone} /> : <MainTabs />}
+      <StatusBar style="light" />
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 24,
-  },
-  title: {
-    fontSize: 32,
-    fontWeight: 'bold',
-  },
-  subtitle: {
-    fontSize: 16,
-    marginTop: 8,
-  },
-  note: {
-    fontSize: 14,
-    marginTop: 16,
-    textAlign: 'center',
-    color: '#666',
-  },
-});
+const styles = StyleSheet.create({ wrap: { flex: 1, backgroundColor: colors.plumDeep } });
