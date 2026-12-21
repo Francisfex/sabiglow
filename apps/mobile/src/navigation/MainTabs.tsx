@@ -24,7 +24,7 @@ export default function MainTabs() {
     <View style={styles.wrap}>
       <View style={styles.content}>
         {tab === 'Home' && <HomeScreen onNavigate={(t) => setTab(t as Tab)} onHome={goHome} />}
-        {tab === 'Camera' && <CameraScreen onHome={goHome} />}
+        {tab === 'Camera' && <CameraScreen />}
         {tab === 'Edit' && <EditScreen onHome={goHome} />}
         {tab === 'Templates' && <TemplatesScreen onHome={goHome} />}
         {tab === 'Trending' && <TrendingScreen onHome={goHome} />}
