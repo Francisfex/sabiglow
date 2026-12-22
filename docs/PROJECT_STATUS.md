@@ -90,3 +90,7 @@ Plus: No unnecessary paid services. No unlimited expensive AI. No unlicensed mus
 ## Last Updated
 - Module 1, Step 2 — Foundation in progress.
 - Next: Create ARCHITECTURE.md (Step 3, one doc at a time).
+
+
+## Module 3 — Design & Navigation (Dec 2026)
+Implemented: tokens, AppButton/AppCard/AppHeader/SafeScreen/EmptyState/ComingSoon, BrandIntro 1.5-2.5s light, Home dashboard, MainTabs safe-area + Home FAB, Me profile with Module 2 Coming Soon labels. Preserved: Camera/Edit/Templates/Trending engines. Deps added: react-native-safe-area-context, expo-linear-gradient. tsc PASS. Device test + EAS Preview build pending owner verification. Modules 1/2 remain incomplete, Modules 4-13 not started.

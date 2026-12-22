@@ -1,59 +1,51 @@
-import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Image, StyleSheet, Text, View } from 'react-native';
-import { animation, colors, spacing, typography } from '../theme/tokens';
-
+import { useEffect, useRef } from 'react';
+import { View, Text, Image, StyleSheet, Animated, AccessibilityInfo, Dimensions } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { colors, typography, spacing } from '../theme/tokens';
+const { width } = Dimensions.get('window');
 export default function BrandIntro({ onDone }: { onDone: () => void }) {
-  const [reduceMotion, setReduceMotion] = useState(false);
-  const opacity = useRef(new Animated.Value(0)).current;
-  const scale = useRef(new Animated.Value(0.94)).current;
-  const textOpacity = useRef(new Animated.Value(0)).current;
-  const doneRef = useRef(false);
-
+  const logoScale = useRef(new Animated.Value(0.85)).current;
+  const logoOpacity = useRef(new Animated.Value(0)).current;
+  const sweep = useRef(new Animated.Value(-width)).current;
+  const nameOpacity = useRef(new Animated.Value(0)).current;
+  const tagOpacity = useRef(new Animated.Value(0)).current;
+  const done = useRef(false);
+  const finish = () => { if (!done.current) { done.current = true; onDone(); } };
   useEffect(() => {
-    AccessibilityInfo.isReduceMotionEnabled().then(setReduceMotion).catch(() => setReduceMotion(false));
+    let reduced = false;
+    AccessibilityInfo.isReduceMotionEnabled().then(v => { reduced = v; }).catch(() => {});
+    const t = setTimeout(() => {
+      if (reduced) { logoOpacity.setValue(1); nameOpacity.setValue(1); tagOpacity.setValue(1); finish(); return; }
+      Animated.sequence([
+        Animated.parallel([Animated.timing(logoOpacity, { toValue: 1, duration: 450, useNativeDriver: true }), Animated.spring(logoScale, { toValue: 1, friction: 6, tension: 80, useNativeDriver: true })]),
+        Animated.parallel([Animated.timing(sweep, { toValue: width, duration: 700, useNativeDriver: true }), Animated.timing(nameOpacity, { toValue: 1, duration: 450, useNativeDriver: true })]),
+        Animated.timing(tagOpacity, { toValue: 1, duration: 400, useNativeDriver: true }),
+        Animated.delay(350),
+      ]).start(finish);
+    }, 100);
+    const fallback = setTimeout(finish, 2500);
+    return () => { clearTimeout(t); clearTimeout(fallback); };
   }, []);
-
-  useEffect(() => {
-    const finish = () => {
-      if (!doneRef.current) {
-        doneRef.current = true;
-        onDone();
-      }
-    };
-    if (reduceMotion) {
-      finish();
-      return;
-    }
-    Animated.sequence([
-      Animated.parallel([
-        Animated.timing(opacity, { toValue: 1, duration: 700, useNativeDriver: true }),
-        Animated.timing(scale, { toValue: 1, duration: 700, useNativeDriver: true }),
-      ]),
-      Animated.timing(textOpacity, { toValue: 1, duration: 500, useNativeDriver: true }),
-    ]).start(() => {
-      setTimeout(finish, 100);
-    });
-  }, [onDone, opacity, scale, textOpacity, reduceMotion]);
-
   return (
-    <View style={styles.container}>
-      <Animated.View style={[styles.logoWrap, { opacity, transform: [{ scale }] }]}>
-        <Image source={require('../../assets/sabiglow-logo.png')} style={styles.logo} resizeMode="contain" accessible accessibilityLabel="SabiGlow logo" />
-        <View style={styles.highlight} />
-      </Animated.View>
-      <Animated.View style={{ opacity: textOpacity, alignItems: 'center' }}>
-        <Text style={styles.brand}>SabiGlow</Text>
-        <Text style={styles.tagline}>Your Glow. Your Style. Your Status.</Text>
-      </Animated.View>
-    </View>
+    <LinearGradient colors={['#FFF0F5', '#FFE4EE', '#FFFFFF']} style={s.wrap}>
+      <View style={s.center}>
+        <Animated.View style={{ opacity: logoOpacity, transform: [{ scale: logoScale }] }}>
+          <Image source={require('../../assets/sabiglow-logo.png')} style={s.logo} resizeMode="contain" accessibilityLabel="SabiGlow logo" />
+        </Animated.View>
+        <Animated.View style={[s.sweep, { transform: [{ translateX: sweep }] }]} pointerEvents="none" />
+        <Animated.Text style={[s.brand, { opacity: nameOpacity }]}>SabiGlow</Animated.Text>
+        <Animated.Text style={[s.tag, { opacity: tagOpacity }]}>Glow your way. Shine your story.</Animated.Text>
+      </View>
+      <Text style={s.footer}>SABIGLOW • BEAUTY • CREATIVITY</Text>
+    </LinearGradient>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.plumDeep, alignItems: 'center', justifyContent: 'center', padding: spacing.xxl },
-  logoWrap: { alignItems: 'center', justifyContent: 'center' },
-  logo: { width: 180, height: 180 },
-  highlight: { position: 'absolute', width: 190, height: 190, borderRadius: 95, borderWidth: 1, borderColor: colors.roseGold, opacity: 0.35 },
-  brand: { fontSize: typography.brand, fontWeight: '800', color: colors.text, marginTop: spacing.xl, letterSpacing: 0.5 },
-  tagline: { fontSize: typography.bodySm, color: colors.textMuted, marginTop: spacing.sm, textAlign: 'center' },
+const s = StyleSheet.create({
+  wrap: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  center: { alignItems: 'center', paddingHorizontal: spacing.xl },
+  logo: { width: 170, height: 170 },
+  sweep: { position: 'absolute', top: 0, bottom: 0, width: 60, backgroundColor: 'rgba(212,175,106,0.18)' },
+  brand: { ...typography.h1, color: colors.purpleDeep, marginTop: spacing.xl, letterSpacing: 0.5, fontSize: 34 },
+  tag: { ...typography.tagline, color: colors.greyDark, marginTop: spacing.sm, textAlign: 'center' },
+  footer: { position: 'absolute', bottom: 32, ...typography.caption, color: colors.grey, letterSpacing: 1.5 },
 });

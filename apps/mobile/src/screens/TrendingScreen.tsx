@@ -43,12 +43,12 @@ export default function TrendingScreen({ onHome }: { onHome?: () => void }) {
   );
 }
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.plumDeep, padding: spacing.md, gap: spacing.md },
-  title: { fontSize: typography.h2, fontWeight: '700', color: colors.text },
-  text: { fontSize: typography.body, color: colors.textMuted },
-  card: { backgroundColor: colors.surface, borderRadius: 16, padding: spacing.md, gap: spacing.sm },
-  cardTitle: { color: colors.text, fontWeight: '700', fontSize: typography.body },
-  cardMeta: { color: colors.textMuted, fontSize: typography.bodySm },
-  likeRow: { alignSelf: 'flex-start', backgroundColor: colors.surface2, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: 20 },
-  likeText: { color: colors.text, fontWeight: '600' },
+  container: { flex: 1, backgroundColor: colors.white, padding: spacing.md, gap: spacing.md },
+  title: { ...typography.h2, fontWeight: '700', color: colors.ink },
+  text: { ...typography.body, color: colors.greyDark },
+  card: { backgroundColor: colors.white, borderRadius: 16, padding: spacing.md, gap: spacing.sm },
+  cardTitle: { color: colors.ink, ...typography.body, fontWeight: '700' },
+  cardMeta: { color: colors.greyDark, ...typography.small },
+  likeRow: { alignSelf: 'flex-start', backgroundColor: colors.blushLight, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: 20 },
+  likeText: { color: colors.ink, fontWeight: '600' },
 });

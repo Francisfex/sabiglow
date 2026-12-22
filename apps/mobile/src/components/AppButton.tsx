@@ -1,18 +1,10 @@
-import { Pressable, StyleSheet, Text } from 'react-native';
-import { colors, radius, spacing, typography } from '../theme/tokens';
-
-export default function AppButton({ title, onPress, variant = 'primary' }: { title: string; onPress: () => void; variant?: 'primary' | 'secondary' }) {
-  return (
-    <Pressable onPress={onPress} accessibilityRole="button" style={[styles.btn, variant === 'primary' ? styles.primary : styles.secondary]}>
-      <Text style={[styles.label, variant === 'primary' ? styles.labelPrimary : styles.labelSecondary]}>{title}</Text>
-    </Pressable>
-  );
+import { TouchableOpacity, Text, StyleSheet, ActivityIndicator } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { colors, typography, radius, shadows } from '../theme/tokens';
+type Props = { title: string; onPress?: () => void; variant?: 'primary' | 'secondary' | 'ghost' | 'gold'; disabled?: boolean; loading?: boolean; accessibilityLabel?: string };
+export default function AppButton({ title, onPress, variant = 'primary', disabled, loading, accessibilityLabel }: Props) {
+  if (variant === 'primary') return <TouchableOpacity onPress={onPress} disabled={disabled || loading} activeOpacity={0.85} accessibilityLabel={accessibilityLabel || title} accessibilityRole="button"><LinearGradient colors={colors.pink ? ['#FF2E7E', '#FF6FA5'] : ['#FF2E7E', '#FF6FA5']} start={{x:0,y:0}} end={{x:1,y:0}} style={[s.base, s.primary, disabled && s.disabled]}>{loading ? <ActivityIndicator color="#fff"/> : <Text style={s.primaryText}>{title}</Text>}</LinearGradient></TouchableOpacity>;
+  if (variant === 'gold') return <TouchableOpacity onPress={onPress} disabled={disabled} activeOpacity={0.85} accessibilityLabel={accessibilityLabel || title} accessibilityRole="button"><LinearGradient colors={['#D4AF6A', '#E8B4B8']} start={{x:0,y:0}} end={{x:1,y:0}} style={[s.base, s.gold]}><Text style={s.goldText}>{title}</Text></LinearGradient></TouchableOpacity>;
+  return <TouchableOpacity onPress={onPress} disabled={disabled} activeOpacity={0.8} style={[s.base, variant === 'secondary' ? s.secondary : s.ghost]} accessibilityLabel={accessibilityLabel || title} accessibilityRole="button"><Text style={variant === 'secondary' ? s.secondaryText : s.ghostText}>{title}</Text></TouchableOpacity>;
 }
-const styles = StyleSheet.create({
-  btn: { minHeight: 48, borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.xl },
-  primary: { backgroundColor: colors.rose },
-  secondary: { backgroundColor: 'transparent', borderWidth: 1, borderColor: colors.border },
-  label: { fontSize: typography.body, fontWeight: '700' },
-  labelPrimary: { color: colors.white },
-  labelSecondary: { color: colors.text },
-});
+const s = StyleSheet.create({ base: { paddingVertical: 14, paddingHorizontal: 20, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', minHeight: 50 }, primary: { ...shadows.button }, primaryText: { ...typography.bodyBold, color: '#fff' }, gold: { ...shadows.gold }, goldText: { ...typography.bodyBold, color: colors.purpleDeep }, secondary: { backgroundColor: colors.blushLight, borderWidth: 1, borderColor: colors.border }, secondaryText: { ...typography.bodyBold, color: colors.pinkDeep }, ghost: { backgroundColor: 'transparent' }, ghostText: { ...typography.bodyBold, color: colors.purpleDeep }, disabled: { opacity: 0.5 } });

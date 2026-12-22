@@ -46,17 +46,17 @@ export default function TemplatesScreen({ onHome }: { onHome?: () => void }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.plumDeep, padding: spacing.md, gap: spacing.md },
-  title: { fontSize: typography.h2, fontWeight: '700', color: colors.text },
-  text: { fontSize: typography.body, color: colors.textMuted },
+  container: { flex: 1, backgroundColor: colors.white, padding: spacing.md, gap: spacing.md },
+  title: { ...typography.h2, fontWeight: '700', color: colors.ink },
+  text: { ...typography.body, color: colors.greyDark },
   row: { gap: spacing.md },
-  card: { flex: 1, backgroundColor: colors.surface, borderRadius: 16, padding: spacing.md, gap: spacing.sm, borderWidth: 2, borderColor: 'transparent' },
+  card: { flex: 1, backgroundColor: colors.white, borderRadius: 16, padding: spacing.md, gap: spacing.sm, borderWidth: 2, borderColor: 'transparent' },
   cardActive: { borderColor: colors.champagne },
   swatch: { height: 64, borderRadius: 12 },
-  cardName: { color: colors.text, fontWeight: '700', fontSize: typography.body },
-  cardMeta: { color: colors.textMuted, fontSize: typography.bodySm },
-  detail: { backgroundColor: colors.surface2, borderRadius: 16, padding: spacing.md, gap: spacing.sm },
-  detailName: { color: colors.text, fontWeight: '700', fontSize: typography.h2 },
-  detailDesc: { color: colors.textMuted, fontSize: typography.body },
+  cardName: { color: colors.ink, ...typography.body, fontWeight: '700' },
+  cardMeta: { color: colors.greyDark, ...typography.small },
+  detail: { backgroundColor: colors.blushLight, borderRadius: 16, padding: spacing.md, gap: spacing.sm },
+  detailName: { color: colors.ink, ...typography.h2, fontWeight: '700' },
+  detailDesc: { color: colors.greyDark, ...typography.body },
   detailMeta: { color: colors.champagne, fontWeight: '600' },
 });

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, radius, spacing, typography } from '../theme/tokens';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { colors, radius, spacing, typography, shadows } from '../theme/tokens';
 import CameraScreen from '../screens/CameraScreen';
 import EditScreen from '../screens/EditScreen';
 import HomeScreen from '../screens/HomeScreen';
@@ -19,6 +20,7 @@ const TABS: { key: Exclude<Tab, 'Home'>; label: string; icon: string }[] = [
 
 export default function MainTabs() {
   const [tab, setTab] = useState<Tab>('Home');
+  const insets = useSafeAreaInsets();
   const goHome = () => setTab('Home');
   return (
     <View style={styles.wrap}>
@@ -30,11 +32,11 @@ export default function MainTabs() {
         {tab === 'Trending' && <TrendingScreen onHome={goHome} />}
         {tab === 'Me' && <MeScreen onHome={goHome} />}
       </View>
-      <View style={styles.bar}>
+      <View style={[styles.bar, { paddingBottom: Math.max(insets.bottom, 10) + 6, paddingLeft: insets.left + spacing.sm, paddingRight: insets.right + spacing.sm }]} accessibilityLabel="Bottom navigation">
         {TABS.map((t) => {
           const active = tab === t.key;
           return (
-            <Pressable key={t.key} onPress={() => setTab(t.key)} accessibilityRole="button" accessibilityLabel={t.label} style={styles.tab}>
+            <Pressable key={t.key} onPress={() => setTab(t.key)} accessibilityRole="button" accessibilityLabel={t.label} accessibilityState={{ selected: active }} style={[styles.tab, active && styles.tabActive]}>
               <Text style={styles.icon}>{t.icon}</Text>
               <Text style={[styles.label, active && styles.labelActive]}>{t.label}</Text>
               {active && <View style={styles.dot} />}
@@ -42,16 +44,24 @@ export default function MainTabs() {
           );
         })}
       </View>
+      {tab !== 'Home' && (
+        <Pressable onPress={goHome} style={styles.homeFab} accessibilityRole="button" accessibilityLabel="Go to Home">
+          <Text style={styles.homeFabText}>🏠 Home</Text>
+        </Pressable>
+      )}
     </View>
   );
 }
 const styles = StyleSheet.create({
-  wrap: { flex: 1, backgroundColor: colors.plumDeep },
+  wrap: { flex: 1, backgroundColor: colors.white },
   content: { flex: 1 },
-  bar: { flexDirection: 'row', backgroundColor: colors.surface, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: spacing.sm, paddingBottom: spacing.md, paddingHorizontal: spacing.sm },
-  tab: { flex: 1, minHeight: 52, alignItems: 'center', justifyContent: 'center' },
-  icon: { fontSize: 20 },
-  label: { fontSize: typography.caption, color: colors.textMuted, marginTop: 2 },
-  labelActive: { color: colors.roseWarm, fontWeight: '700' },
-  dot: { width: 6, height: 6, borderRadius: radius.full, backgroundColor: colors.rose, marginTop: 3 },
+  bar: { flexDirection: 'row', backgroundColor: colors.white, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: spacing.sm, ...shadows.card },
+  tab: { flex: 1, minHeight: 54, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md },
+  tabActive: { backgroundColor: colors.blushLight },
+  icon: { fontSize: 21 },
+  label: { ...typography.caption, color: colors.greyDark, marginTop: 2, fontWeight: '600' },
+  labelActive: { color: colors.pinkDeep, fontWeight: '800' },
+  dot: { width: 6, height: 6, borderRadius: radius.pill, backgroundColor: colors.pink, marginTop: 3 },
+  homeFab: { position: 'absolute', top: 10, right: 12, backgroundColor: colors.purpleDeep, paddingHorizontal: 12, paddingVertical: 7, borderRadius: radius.pill, ...shadows.card },
+  homeFabText: { color: colors.white, ...typography.caption, fontWeight: '800' },
 });

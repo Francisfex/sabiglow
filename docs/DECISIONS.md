@@ -92,3 +92,7 @@
 
 ## Next
 - Next step: Mobile app skeleton (Expo, empty screen only) — Step 12, NOT Module 2.
+
+
+## Module 3 — Design & Navigation (Dec 2026)
+Implemented: tokens, AppButton/AppCard/AppHeader/SafeScreen/EmptyState/ComingSoon, BrandIntro 1.5-2.5s light, Home dashboard, MainTabs safe-area + Home FAB, Me profile with Module 2 Coming Soon labels. Preserved: Camera/Edit/Templates/Trending engines. Deps added: react-native-safe-area-context, expo-linear-gradient. tsc PASS. Device test + EAS Preview build pending owner verification. Modules 1/2 remain incomplete, Modules 4-13 not started.

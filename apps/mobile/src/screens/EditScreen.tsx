@@ -11,7 +11,7 @@ const FILTERS: { name: Filter; color: string; opacity: number }[] = [
   { name: 'Original', color: 'transparent', opacity: 0 },
   { name: 'Glow', color: colors.champagne, opacity: 0.22 },
   { name: 'Warm', color: '#FF9A5A', opacity: 0.18 },
-  { name: 'Rose', color: colors.roseGold, opacity: 0.25 },
+  { name: 'Rose', color: colors.champagne, opacity: 0.25 },
 ];
 
 export default function EditScreen({ onHome }: { onHome?: () => void }) {
@@ -77,18 +77,18 @@ export default function EditScreen({ onHome }: { onHome?: () => void }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.plumDeep, padding: spacing.md, gap: spacing.md },
-  center: { flex: 1, backgroundColor: colors.plumDeep, alignItems: 'center', justifyContent: 'center', padding: spacing.xl, gap: spacing.md },
-  title: { fontSize: typography.h2, fontWeight: '700', color: colors.text, textAlign: 'center' },
-  text: { fontSize: typography.body, color: colors.textMuted, textAlign: 'center' },
+  container: { flex: 1, backgroundColor: colors.white, padding: spacing.md, gap: spacing.md },
+  center: { flex: 1, backgroundColor: colors.white, alignItems: 'center', justifyContent: 'center', padding: spacing.xl, gap: spacing.md },
+  title: { ...typography.h2, fontWeight: '700', color: colors.ink, textAlign: 'center' },
+  text: { ...typography.body, color: colors.greyDark, textAlign: 'center' },
   previewWrap: { flex: 1, backgroundColor: '#000', borderRadius: 16, overflow: 'hidden', position: 'relative' },
   preview: { flex: 1 },
   overlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
-  label: { color: colors.text, textAlign: 'center', fontWeight: '600' },
+  label: { color: colors.ink, textAlign: 'center', fontWeight: '600' },
   chips: { flexDirection: 'row', gap: spacing.sm, justifyContent: 'center', flexWrap: 'wrap' },
-  chip: { paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: 20, backgroundColor: colors.surface2 },
+  chip: { paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: 20, backgroundColor: colors.blushLight },
   chipActive: { backgroundColor: colors.champagne },
-  chipText: { color: colors.text },
+  chipText: { color: colors.ink },
   chipTextActive: { color: '#1A0F1A', fontWeight: '700' },
   row: { flexDirection: 'row', gap: spacing.sm, justifyContent: 'center' },
 });

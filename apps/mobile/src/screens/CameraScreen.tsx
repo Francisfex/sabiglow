@@ -67,10 +67,10 @@ export default function CameraScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.plumDeep },
-  center: { flex: 1, backgroundColor: colors.plumDeep, alignItems: 'center', justifyContent: 'center', padding: spacing.xl, gap: spacing.md },
-  title: { fontSize: typography.h2, fontWeight: '700', color: colors.text, textAlign: 'center' },
-  text: { fontSize: typography.body, color: colors.textMuted, textAlign: 'center' },
+  container: { flex: 1, backgroundColor: colors.white },
+  center: { flex: 1, backgroundColor: colors.white, alignItems: 'center', justifyContent: 'center', padding: spacing.xl, gap: spacing.md },
+  title: { ...typography.h2, fontWeight: '700', color: colors.ink, textAlign: 'center' },
+  text: { ...typography.body, color: colors.greyDark, textAlign: 'center' },
   camera: { flex: 1 },
   topRow: { flexDirection: 'row', justifyContent: 'space-between', padding: spacing.md, paddingTop: spacing.xl },
   pill: { backgroundColor: 'rgba(0,0,0,0.55)', paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: 20 },
@@ -79,5 +79,5 @@ const styles = StyleSheet.create({
   shutter: { width: 72, height: 72, borderRadius: 36, backgroundColor: colors.champagne, borderWidth: 4, borderColor: '#fff' },
   preview: { flex: 1, backgroundColor: '#000' },
   row: { flexDirection: 'row', gap: spacing.md, padding: spacing.md, justifyContent: 'center' },
-  hint: { color: colors.textMuted, textAlign: 'center', padding: spacing.sm, fontSize: typography.bodySm },
+  hint: { color: colors.greyDark, textAlign: 'center', padding: spacing.sm, ...typography.small },
 });
