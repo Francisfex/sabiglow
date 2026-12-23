@@ -45,7 +45,7 @@ export default function MainTabs() {
         })}
       </View>
       {tab !== 'Home' && (
-        <Pressable onPress={goHome} style={styles.homeFab} accessibilityRole="button" accessibilityLabel="Go to Home">
+        <Pressable onPress={goHome} style={[styles.homeFab, { top: insets.top + 12 }]} accessibilityRole="button" accessibilityLabel="Go to Home">
           <Text style={styles.homeFabText}>🏠 Home</Text>
         </Pressable>
       )}
@@ -62,6 +62,6 @@ const styles = StyleSheet.create({
   label: { ...typography.caption, color: colors.greyDark, marginTop: 2, fontWeight: '600' },
   labelActive: { color: colors.pinkDeep, fontWeight: '800' },
   dot: { width: 6, height: 6, borderRadius: radius.pill, backgroundColor: colors.pink, marginTop: 3 },
-  homeFab: { position: 'absolute', top: 10, right: 12, backgroundColor: colors.purpleDeep, paddingHorizontal: 12, paddingVertical: 7, borderRadius: radius.pill, ...shadows.card },
+  homeFab: { position: 'absolute', zIndex: 10, elevation: 5, right: 12, backgroundColor: colors.purpleDeep, paddingHorizontal: 12, paddingVertical: 7, borderRadius: radius.pill, ...shadows.card },
   homeFabText: { color: colors.white, ...typography.caption, fontWeight: '800' },
 });

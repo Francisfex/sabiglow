@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Alert, FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import AppButton from '../components/AppButton';
 import { colors, spacing, typography } from '../theme/tokens';
@@ -16,8 +17,9 @@ const TEMPLATES: Template[] = [
 
 export default function TemplatesScreen({ onHome }: { onHome?: () => void }) {
   const [selected, setSelected] = useState<Template>(TEMPLATES[0]);
+  const insets = useSafeAreaInsets();
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { paddingTop: insets.top + 56, paddingBottom: Math.max(insets.bottom, 12) }]}>
       <Text style={styles.title}>Templates</Text>
       <Text style={styles.text}>Pick a look. Tap Use in Studio, then pick your photo in Studio and apply the same Filter + Brightness.</Text>
       <FlatList
