@@ -33,8 +33,7 @@ export default function BrandIntro({ onDone }: { onDone: () => void }) {
           <Image source={require('../../assets/sabiglow-logo.png')} style={s.logo} resizeMode="contain" accessibilityLabel="SabiGlow logo" />
         </Animated.View>
         <Animated.View style={[s.sweep, { transform: [{ translateX: sweep }] }]} pointerEvents="none" />
-        <Animated.Text style={[s.brand, { opacity: nameOpacity }]}>SabiGlow</Animated.Text>
-        <Animated.Text style={[s.tag, { opacity: tagOpacity }]}>Glow your way. Shine your story.</Animated.Text>
+        <Animated.Text style={[s.tag, { opacity: tagOpacity }]}>Your Glow. Your Style. Your Status.</Animated.Text>
       </View>
       <Text style={s.footer}>SABIGLOW • BEAUTY • CREATIVITY</Text>
     </LinearGradient>
